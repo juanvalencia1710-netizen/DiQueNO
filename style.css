@@ -1,0 +1,426 @@
+/* ========================================
+   FEMININE INTERACTIVE INVITATION
+   Design System & Styles
+   ======================================== */
+
+/* ========================================
+   CSS CUSTOM PROPERTIES (Design Tokens)
+   ======================================== */
+:root {
+    /* Color Palette - Feminine & Elegant */
+    --rose-pink: #FFB6C1;
+    --rose-pink-light: #FFC9D0;
+    --lilac: #E6B8F5;
+    --lilac-light: #F0D4FA;
+    --nude: #F5E6D3;
+    --beige: #F5F0E8;
+    --warm-white: #FFFBF5;
+    --soft-gold: #F4D9B8;
+    --soft-gold-glow: rgba(244, 217, 184, 0.5);
+
+    /* Glassmorphism Colors */
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: rgba(230, 184, 245, 0.2);
+
+    /* Text Colors */
+    --text-primary: #6B4B6E;
+    --text-secondary: #9B7B9E;
+    --text-light: #C5A5C8;
+
+    /* Spacing Scale */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Animation Timing */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+    --transition-slow: 0.5s;
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,
+            var(--rose-pink-light) 0%,
+            var(--lilac-light) 50%,
+            var(--soft-gold) 100%);
+    color: var(--text-primary);
+    overflow: hidden;
+    position: relative;
+    padding: var(--spacing-sm);
+}
+
+/* ========================================
+   BACKGROUND DECORATION
+   ======================================== */
+.background-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(230, 184, 245, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(244, 217, 184, 0.2) 0%, transparent 50%);
+    animation: floatBackground 20s ease-in-out infinite;
+}
+
+@keyframes floatBackground {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(10px, 10px) scale(1.05);
+    }
+}
+
+/* ========================================
+   VIEW CONTAINER
+   ======================================== */
+.view {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 500px;
+    padding: var(--spacing-sm);
+    z-index: 10;
+    transition: opacity var(--transition-slow) var(--ease-smooth),
+        transform var(--transition-slow) var(--ease-smooth);
+}
+
+.view.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: all;
+}
+
+.view.hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+    pointer-events: none;
+}
+
+/* ========================================
+   CARD - GLASSMORPHISM DESIGN
+   ======================================== */
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid var(--glass-border);
+    border-radius: 30px;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    box-shadow:
+        0 8px 32px var(--glass-shadow),
+        0 0 60px rgba(255, 182, 193, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    animation: cardEntrance 0.8s var(--ease-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent);
+    transform: rotate(45deg);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+
+    50% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+/* ========================================
+   CARD SECTIONS
+   ======================================== */
+.card-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-shadow: 0 2px 10px rgba(255, 182, 193, 0.3);
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+
+    0%,
+    100% {
+        text-shadow: 0 2px 10px rgba(255, 182, 193, 0.3);
+    }
+
+    50% {
+        text-shadow: 0 2px 20px rgba(230, 184, 245, 0.5);
+    }
+}
+
+.card-body {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.invitation-text {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+    font-weight: 400;
+}
+
+.invitation-text.main-message {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.invitation-text.secondary-message {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: var(--text-secondary);
+    margin-top: var(--spacing-md);
+}
+
+.invitation-text.final-message {
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.card-footer {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 60px;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.btn {
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.125rem);
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all var(--transition-normal) var(--ease-smooth);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    min-width: 140px;
+    text-align: center;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Accept Button */
+.btn-accept {
+    background: linear-gradient(135deg, var(--rose-pink) 0%, var(--lilac) 100%);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-accept:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 8px 25px rgba(255, 182, 193, 0.4),
+        0 0 30px var(--soft-gold-glow);
+}
+
+.btn-accept:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* No Button */
+.btn-no {
+    background: linear-gradient(135deg, var(--beige) 0%, var(--nude) 100%);
+    color: var(--text-secondary);
+    border: 2px solid rgba(155, 123, 158, 0.3);
+    position: absolute;
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+.btn-no:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(155, 123, 158, 0.2);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN - MOBILE FIRST
+   ======================================== */
+
+/* Small Mobile */
+@media (max-width: 375px) {
+    .card {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .card-footer {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .btn-no {
+        position: relative;
+    }
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+    .view {
+        max-width: 600px;
+    }
+
+    .card {
+        padding: var(--spacing-xl);
+    }
+
+    .card-footer {
+        gap: var(--spacing-lg);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .view {
+        max-width: 650px;
+    }
+
+    .btn {
+        min-width: 160px;
+    }
+
+    .btn:hover {
+        transform: translateY(-4px) scale(1.08);
+    }
+}
+
+/* ========================================
+   ANIMATIONS FOR VIEW TRANSITIONS
+   ======================================== */
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes fadeOutScale {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+.btn:focus-visible {
+    outline: 3px solid var(--lilac);
+    outline-offset: 3px;
+}

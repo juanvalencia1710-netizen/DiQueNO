@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Una invitación especial y elegante">
+  <meta name="author" content="Angy Agudelo">
+  <title>Invitación Especial 💖</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Background decorative elements -->
+  <div class="background-decoration"></div>
+
+  <!-- View 1: Initial Invitation -->
+  <div id="view-invitation" class="view active">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="card-title">💖 Invitación Especial 💖</h1>
+      </div>
+      <div class="card-body">
+        <p class="invitation-text">
+          Hola Manuelita 🌸
+        </p>
+        <p class="invitation-text">
+          Me encantaría compartir un momento especial contigo.
+          ¿Aceptas esta invitación?
+        </p>
+      </div>
+      <div class="card-footer">
+        <button id="btn-accept" class="btn btn-accept">
+          ✨ Aceptar ✨
+        </button>
+        <button id="btn-no" class="btn btn-no">
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View 2: Thank You Message -->
+  <div id="view-thankyou" class="view hidden">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="card-title">💖 ¡Gracias! 💖</h1>
+      </div>
+      <div class="card-body">
+        <p class="invitation-text main-message">
+          Gracias por aceptar la invitación 💖
+        </p>
+        <p class="invitation-text secondary-message">
+          ¿Te animas a perder dinero en Parchís conmigo? 🎮✨
+        </p>
+      </div>
+      <div class="card-footer">
+        <button id="btn-continue" class="btn btn-accept">
+          💫 ¡Claro que sí! 💫
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View 3: Final Closure -->
+  <div id="view-final" class="view hidden">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="card-title">🎮 ¡Perfecto! 🎮</h1>
+      </div>
+      <div class="card-body">
+        <p class="invitation-text final-message">
+          Muy bien, perdamos dinero juntas 🎮💸
+        </p>
+        <p class="invitation-text">
+          ¡Será divertido! ✨
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="java.js"></script>
+</body>
+
+</html>
